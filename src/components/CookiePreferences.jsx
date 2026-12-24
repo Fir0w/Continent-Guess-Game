@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./CookiePreferences.css";
 
-const COOKIE_PREFERENCE_KEY = "cookie-opt-out";
+const COOKIE_PREFERENCE_KEY = "cookie-preference";
 
 const loadScript = (id, src, attributes = {}) => {
   if (document.getElementById(id)) return;
@@ -17,13 +17,15 @@ const loadScript = (id, src, attributes = {}) => {
 };
 
 const CookiePreferences = () => {
-  const [optedOut, setOptedOut] = useState(
-    () => localStorage.getItem(COOKIE_PREFERENCE_KEY) === "true",
+  const [preference, setPreference] = useState(() =>
+    typeof window === "undefined"
+      ? null
+      : localStorage.getItem(COOKIE_PREFERENCE_KEY),
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    if (optedOut) return;
+    if (preference !== "accepted") return;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag =
@@ -41,17 +43,17 @@ const CookiePreferences = () => {
       "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9116380709211585",
       { crossorigin: "anonymous" },
     );
-  }, [optedOut]);
+  }, [preference]);
 
   const acceptCookies = () => {
-    localStorage.removeItem(COOKIE_PREFERENCE_KEY);
-    setOptedOut(false);
+    localStorage.setItem(COOKIE_PREFERENCE_KEY, "accepted");
+    setPreference("accepted");
     setIsModalOpen(false);
   };
 
   const rejectCookies = () => {
-    localStorage.setItem(COOKIE_PREFERENCE_KEY, "true");
-    setOptedOut(true);
+    localStorage.setItem(COOKIE_PREFERENCE_KEY, "rejected");
+    setPreference("rejected");
     document.getElementById("google-tag-manager")?.remove();
     document.getElementById("google-ad-manager")?.remove();
     setIsModalOpen(false);
@@ -98,7 +100,15 @@ const CookiePreferences = () => {
                 Accept
               </button>
             </div>
-            <small>Current preference: {optedOut ? "Rejected" : "Accepted"}</small>
+            <small>
+              Current preference: {
+                preference === "accepted"
+                  ? "Accepted"
+                  : preference === "rejected"
+                    ? "Rejected"
+                    : "Not selected"
+              }
+            </small>
           </div>
         </div>
       )}

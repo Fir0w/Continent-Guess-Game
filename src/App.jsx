@@ -15,7 +15,11 @@ const pages = {
 };
 
 const getPage = () => {
-  const route = window.location.pathname.replace(/^\/|\/$/g, "");
+  const pathname =
+    typeof window === "undefined"
+      ? globalThis.__PRERENDER_ROUTE__ || "/"
+      : window.location.pathname;
+  const route = pathname.replace(/^\/|\/$/g, "");
   return pages[route] ? route : null;
 };
 
@@ -39,6 +43,14 @@ function App() {
   const [page, setPage] = useState(getPage);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const route = window.location.pathname.replace(/^\/|\/$/g, "");
+      if (route && !pages[route]) {
+        window.location.replace("/");
+        return;
+      }
+    }
+
     const handleRouteChange = () => {
       const nextPage = getPage();
       setPage(nextPage);
