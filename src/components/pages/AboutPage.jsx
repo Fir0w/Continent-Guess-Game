@@ -22,6 +22,10 @@ const AboutPage = () => (
         heading: "Quick and accessible",
         text: "The game is intended to work on desktop and mobile browsers without account registration. It is designed for brief sessions at home, school, or while studying.",
       },
+      {
+        heading: "Operator identity",
+        text: "The public-facing operator or organization name has not yet been supplied. Until that identity is published accurately here and on Contact/Policy pages, the site should not be represented as fully approved or complete for an AdSense application.",
+      },
     ]}
   />
 );

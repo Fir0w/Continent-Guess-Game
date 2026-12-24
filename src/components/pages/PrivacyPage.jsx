@@ -12,15 +12,19 @@ const PrivacyPage = () => (
       },
       {
         heading: "Google Analytics",
-        text: "Google Analytics may use cookies or similar technologies to collect usage information such as pages viewed, approximate location, device information, session interactions, and referring pages. Google processes this information to help understand site performance and usage.",
+        text: "Google Analytics configuration or usage should be verified in the deployed account. Google Tag Manager may load tags, and configured tags may use cookies or identifiers to collect usage information. Until the active tags are confirmed, this policy should not be read as a claim that every listed measurement feature is enabled.",
       },
       {
         heading: "Advertising and cookies",
-        text: "Google and other third-party vendors may use cookies or local identifiers to serve, personalize, or measure ads. Google may use DoubleClick cookies and other advertising identifiers. Depending on your location, consent or choice controls may be required before non-essential cookies or personalized advertising are activated.",
+        text: "Google and other third-party vendors may use cookies or local identifiers to serve, personalize, or measure ads. Depending on the visitor's location, consent or choice controls may be required before non-essential cookies or personalized advertising are activated. A region-specific certified consent management platform should be used where required.",
       },
       {
         heading: "Choices and opt-outs",
-        text: "Where available, use the site's consent controls or your browser settings to manage cookies. You can review Google's ad settings and Google's Privacy & Terms for information about Google advertising data and available controls.",
+        text: "Use the site's available cookie control and your browser settings to manage cookies. This simple control should not be represented as a certified CMP or as a substitute for regional consent requirements.",
+      },
+      {
+        heading: "Hosting and infrastructure",
+        text: "Cloudflare Pages and Cloudflare Web Analytics may process technical and usage information as part of hosting and analytics. Review the providers' current documentation and retention controls before publishing a final privacy disclosure.",
       },
       {
         heading: "Retention and security",
@@ -28,7 +32,7 @@ const PrivacyPage = () => (
       },
       {
         heading: "Policy updates",
-        text: "This policy may be updated as features or providers change. Material changes should be posted here before or at the time they take effect.",
+        text: "Effective date: 24 December 2026. This policy may be updated as features or providers change. Material changes should be posted here before or at the time they take effect.",
       },
     ]}
   />

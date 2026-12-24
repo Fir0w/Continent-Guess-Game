@@ -23,6 +23,10 @@ const TermsPage = () => (
         text: "The site may link to or integrate third-party services, including Google Analytics and advertising services. Those services are governed by their own terms and privacy practices.",
       },
       {
+        heading: "Consent tooling",
+        text: "A certified or Google-recognized consent management platform should be configured for regions where it is required. The site's basic preference control is not represented as a complete compliance solution.",
+      },
+      {
         heading: "Use at your discretion",
         text: "The application is provided without guarantees of uninterrupted operation or complete accuracy. Verify important geographic or legal information with current authoritative sources.",
       },

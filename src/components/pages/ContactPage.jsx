@@ -4,11 +4,11 @@ const ContactPage = () => (
   <InfoPage
     eyebrow="Support"
     title="Contact"
-    intro="Use this page to understand which information to provide when reporting an issue."
+    intro="Support and content-reporting information for Continent Guess Game."
     sections={[
       {
         heading: "Contact availability",
-        text: "No public contact email was provided for this deployment. Please add an owned, monitored support address before presenting this page as a production support channel.",
+        text: "A monitored public contact address or support form has not yet been published for this deployment. Before submitting an application that requires operator contact details, add an owned address or form and keep it active.",
       },
       {
         heading: "What to include",
@@ -16,7 +16,7 @@ const ContactPage = () => (
       },
       {
         heading: "Privacy",
-        text: "Do not submit passwords, payment information, or other sensitive data. Once a support channel is configured, its handling and retention practices should be explained here and in the Privacy Policy.",
+        text: "Do not send passwords, payment information, or other sensitive data through an unofficial or unverified channel. Once a support channel is configured, its handling and retention practices should be explained here and in the Privacy Policy.",
       },
     ]}
   />
