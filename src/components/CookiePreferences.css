@@ -1,0 +1,35 @@
+.cookiePreferences {
+  position: fixed;
+  right: 12px;
+  bottom: 78px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid #b8c8c8;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  color: #303030;
+  font-size: 12px;
+}
+
+.cookiePreferences button {
+  height: auto;
+  width: auto;
+  margin: 0;
+  padding: 6px 8px;
+  background: #4a4a4a;
+  color: #ffffff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .cookiePreferences {
+    right: 8px;
+    bottom: 68px;
+  }
+}

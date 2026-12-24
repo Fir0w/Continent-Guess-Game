@@ -8,6 +8,7 @@ import FAQPage from "./components/pages/FAQPage";
 import ContactPage from "./components/pages/ContactPage";
 import PrivacyPage from "./components/pages/PrivacyPage";
 import TermsPage from "./components/pages/TermsPage";
+import CookiePreferences from "./components/CookiePreferences";
 
 const pages = {
   about: AboutPage,
@@ -38,6 +39,7 @@ function App() {
     <div className="App">
       <main className="main">{Page ? <Page /> : <GameContainer />}</main>
       <Footer />
+      <CookiePreferences />
     </div>
   );
 }
