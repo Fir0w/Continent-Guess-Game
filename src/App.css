@@ -1,10 +1,23 @@
-body {
-  background-color: grey;
+.App {
+  box-sizing: border-box;
+  height: 100dvh;
+  width: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
 }
 
-.App {
-  height: 100vh;
+.main {
+  min-height: 0;
+  padding: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 12px;
+  }
 }
