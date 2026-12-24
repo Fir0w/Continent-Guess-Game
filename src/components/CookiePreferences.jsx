@@ -38,11 +38,6 @@ const CookiePreferences = () => {
       "google-tag-manager",
       "https://www.googletagmanager.com/gtm.js?id=GTM-WQSGL2H8",
     );
-    loadScript(
-      "google-ad-manager",
-      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9116380709211585",
-      { crossorigin: "anonymous" },
-    );
   }, [preference]);
 
   const acceptCookies = () => {
@@ -55,7 +50,6 @@ const CookiePreferences = () => {
     localStorage.setItem(COOKIE_PREFERENCE_KEY, "rejected");
     setPreference("rejected");
     document.getElementById("google-tag-manager")?.remove();
-    document.getElementById("google-ad-manager")?.remove();
     setIsModalOpen(false);
   };
 
