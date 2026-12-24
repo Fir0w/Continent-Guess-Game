@@ -1,90 +1,158 @@
 .gameContainer {
-    display: flex;
-    flex-direction: column;
-    width: min(600px, 100%);
-  max-height: min(800px, calc(100dvh - 32px));
-    align-items: center;
-    background-color: azure;
-    border-radius: 10px;
-    padding: 24px;
-    overflow: hidden;
+  width: min(760px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 22px;
+  background: #111827;
+  border: 1px solid #293449;
+  border-radius: 14px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.32);
+  color: #f8fafc;
+}
+
+.gameHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.gameHeader h1,
+.gameContainer > h1 {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1;
+}
+
+.kicker {
+  color: #67d8ef;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.round {
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  border: 1px solid #344158;
+  border-radius: 999px;
+  color: #bdc7d9;
+  font-size: 12px;
+}
+
+.progress {
+  height: 3px;
+  margin-top: 14px;
+  background: #293449;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: #67d8ef;
+  transition: width 180ms ease;
+}
+
+.img {
+  width: min(100%, 360px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin: 8px auto 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(103, 216, 239, 0.09), transparent 58%);
+}
+
+.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.guess {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gameContainer button {
+  min-height: 46px;
+  width: 100%;
+  margin: 0;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gameContainer button:hover,
+.gameContainer button:focus-visible {
+  border-color: #67d8ef;
+  background: #263449;
+}
+
+.gameMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.gameMeta b {
+  color: #67d8ef;
+}
+
+.score {
+  margin: 20px 0 8px;
+  color: #67d8ef;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.score small {
+  color: #94a3b8;
+  font-size: 22px;
+}
+
+.summary {
+  margin: 16px auto 18px;
+  max-width: 460px;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .gameContainer {
+    padding: 14px;
+    width: 100%;
+  }
+
+  .gameHeader h1,
+  .gameContainer > h1 {
+    font-size: 25px;
   }
 
   .img {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin: clamp(16px, 5vh, 50px) 0;
+    width: min(78vw, 280px);
+    margin: 6px 0 10px;
   }
 
-  .img img {
-    width: min(300px, 100%);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: contain;
+  .gameContainer button {
+    min-height: 42px;
   }
-
-  .guess {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    align-items: center;
-    margin-top: clamp(20px, 5vh, 60px);
-  }
-
-  button {
-    background-color: rgb(155, 155, 155);
-    width: min(350px, 100%);
-    height: 50px;
-    font-size: 20px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    border: none;
-    cursor: pointer;
-  }
-
-  button:active {
-    background-color: rgb(112, 112, 112);
-  }
-
-  .count { 
-    text-align: center;
-  }
-
-  .wrong {
-    background-color: rgb(160, 22, 22);
-  }
-
-  @media (max-width: 480px), (max-height: 650px) {
-    .gameContainer {
-      max-height: calc(100dvh - 32px);
-      padding: 16px;
-      overflow: hidden;
-    }
-
-    .gameContainer h1 {
-      margin: 8px 0;
-      font-size: 28px;
-    }
-
-    .img {
-      margin: 12px 0;
-    }
-
-    .img img {
-      width: min(220px, 70vmin);
-    }
-
-    .gameContainer h3 {
-      margin: 8px 0;
-    }
-
-    .guess {
-      margin-top: 12px;
-    }
-
-    button {
-      height: 44px;
-      font-size: 18px;
-    }
-  }
+}

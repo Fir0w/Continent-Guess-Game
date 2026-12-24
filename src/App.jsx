@@ -3,23 +3,15 @@ import "./App.css";
 import GameContainer from "./components/GameContainer";
 import Footer from "./components/Footer";
 import AboutPage from "./components/pages/AboutPage";
-import HowToPlayPage from "./components/pages/HowToPlayPage";
-import FAQPage from "./components/pages/FAQPage";
 import ContactPage from "./components/pages/ContactPage";
 import PrivacyPage from "./components/pages/PrivacyPage";
 import TermsPage from "./components/pages/TermsPage";
-import GeographyGuidePage from "./components/pages/GeographyGuidePage";
-import RegionalModelsPage from "./components/pages/RegionalModelsPage";
 
 const pages = {
   about: AboutPage,
-  "how-to-play": HowToPlayPage,
-  faq: FAQPage,
   contact: ContactPage,
   privacy: PrivacyPage,
   terms: TermsPage,
-  "geography-guide": GeographyGuidePage,
-  "regional-models": RegionalModelsPage,
 };
 
 const getPage = () => {
@@ -29,13 +21,9 @@ const getPage = () => {
 
 const pageMetadata = {
   about: ["About Continent Guess Game", "Learn about the purpose and scope of the continent geography quiz."],
-  "how-to-play": ["How to Play", "A guide to rounds, answers, replay, and effective geography study."],
-  faq: ["Frequently Asked Questions", "Answers about geography classifications, accounts, and game scope."],
   contact: ["Contact Continent Guess Game", "Support and content-reporting information for Continent Guess Game."],
   privacy: ["Privacy Policy", "Privacy, cookies, analytics, advertising, and third-party services policy."],
   terms: ["Terms of Use", "Terms and limitations for using Continent Guess Game."],
-  "geography-guide": ["World Geography Guide", "Original learning notes on continents, regions, countries, and geographic classification."],
-  "regional-models": ["Regional Geography Models", "How geographic, cultural, and classroom models can differ."],
 };
 
 const setDocumentMetadata = (page) => {
@@ -63,8 +51,26 @@ function App() {
 
   const Page = page ? pages[page] : null;
 
+  const navigate = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const href = event.currentTarget.getAttribute("href");
+    window.history.pushState({}, "", href);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  };
+
   return (
     <div className="App">
+      <header className="siteHeader">
+        <a className="brand" href="/" onClick={navigate}>
+          <span className="brandMark">CG</span>
+          <span>Continent Game</span>
+        </a>
+        <nav className="headerNav" aria-label="Primary navigation">
+          <a href="/" onClick={navigate}>Game</a>
+          <a href="/about" onClick={navigate}>About</a>
+        </nav>
+      </header>
       <main className="main">{Page ? <Page /> : <GameContainer />}</main>
       <Footer />
     </div>

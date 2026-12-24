@@ -1,97 +1,84 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styles from "./GameContainer.module.css";
-import { randomNumber, selectTwoContinents } from "./utils/utils.js";
+import continentData from "./continents.json";
+
+const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
+const createDeck = () => shuffle(continentData).slice(0, 7);
+
+const createChoices = (target, deck) => {
+  const distractors = deck.filter((continent) => continent.name !== target.name);
+  const distractor = distractors[Math.floor(Math.random() * distractors.length)];
+  return shuffle([target, distractor]);
+};
 
 const GameContainer = () => {
-  const [selectedContinent, setSelectedContinent] = useState(
-    selectTwoContinents(),
-  );
-  const [appearedContinent, setAppearedContinent] = useState([]);
-  const [radomizeAnswer, setRadomizeAnswer] = useState(randomNumber(0, 2));
-  const [count, setCount] = useState(7);
-  const [end, setEnd] = useState(false);
+  const [deck, setDeck] = useState(createDeck);
+  const [round, setRound] = useState(0);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
 
-  useEffect(() => {
-    generateContinent();
-  }, []);
-
-  const generateContinent = () => {
-    const continentArray = selectTwoContinents();
-    let continent = [];
-    let wasContinent = [];
-    continentArray.forEach((e) => {
-      if (!wasContinent.includes(e.name)) {
-        continent.push(e);
-        wasContinent.push(e.name);
-      }
-    });
-
-    if (!appearedContinent.includes(continent[0].name)) {
-      setSelectedContinent(continentArray);
-      setAppearedContinent((prevArray) => [...prevArray, wasContinent[0]]);
-    } else if (appearedContinent.length < 7) generateContinent();
-    else if (appearedContinent.length === 7) {
-      setEnd(true);
-    }
-
-    setRadomizeAnswer(randomNumber(0, 2));
-  };
+  const target = deck[round];
+  const choices = target ? createChoices(target, deck) : [];
 
   const handleAnswer = (answer) => {
-    if (answer === selectedContinent[0].correctAnswer) {
-      generateContinent();
-    } else {
-      setCount((e) => e - 1);
-      generateContinent();
-    }
+    if (!target || finished) return;
+
+    if (answer === target.name) setScore((current) => current + 1);
+
+    if (round === deck.length - 1) setFinished(true);
+    else setRound((current) => current + 1);
   };
 
-  const reloadGame = () => {
-    setEnd(false);
-    setAppearedContinent([]);
-    setCount(7);
+  const restart = () => {
+    setDeck(createDeck());
+    setRound(0);
+    setScore(0);
+    setFinished(false);
   };
+
+  if (finished) {
+    return (
+      <section className={styles.gameContainer}>
+        <span className={styles.kicker}>Round complete</span>
+        <h1>Geography report</h1>
+        <div className={styles.score}>{score}<small>/ {deck.length}</small></div>
+        <p className={styles.summary}>
+          {score === deck.length
+            ? "Perfect round. Your continent recognition is on point."
+            : `You identified ${score} of ${deck.length} continent outlines.`}
+        </p>
+        <button type="button" onClick={restart}>Run again</button>
+      </section>
+    );
+  }
 
   return (
-    <div className={styles.gameContainer}>
-      <h1>Guess Game</h1>
-      {end ? (
-        <>
-          <div className={styles.img}>
-            <h3>{`you guessed ${count}/7 correct`}</h3>
-          </div>
-          <button onClick={reloadGame}>Retry</button>
-        </>
-      ) : (
-        <>
-          <div className={styles.img}>
-            <img
-              src={selectedContinent[0].img}
-              width="300"
-              height="300"
-              alt=""
-            ></img>
-          </div>
-          <h3>Guess the continent</h3>
-          <div className={styles.guess}>
-            <button
-              onClick={() =>
-                handleAnswer(selectedContinent[radomizeAnswer[0]].name)
-              }
-            >
-              {selectedContinent[radomizeAnswer[0]].name}
-            </button>
-            <button
-              onClick={() =>
-                handleAnswer(selectedContinent[radomizeAnswer[1]].name)
-              }
-            >
-              {selectedContinent[radomizeAnswer[1]].name}
-            </button>
-          </div>
-        </>
-      )}
-    </div>
+    <section className={styles.gameContainer}>
+      <div className={styles.gameHeader}>
+        <div>
+          <span className={styles.kicker}>Continent identification</span>
+          <h1>Which continent is this?</h1>
+        </div>
+        <div className={styles.round}>Round {round + 1} / {deck.length}</div>
+      </div>
+      <div className={styles.progress}>
+        <span style={{ width: `${((round + 1) / deck.length) * 100}%` }} />
+      </div>
+      <div className={styles.img}>
+        <img src={target.img} alt="Outline map for the current geography question" />
+      </div>
+      <div className={styles.guess}>
+        {choices.map((choice) => (
+          <button type="button" key={choice.name} onClick={() => handleAnswer(choice.name)}>
+            {choice.name}
+          </button>
+        ))}
+      </div>
+      <div className={styles.gameMeta}>
+        <span><b>{score}</b> correct</span>
+        <span><b>{deck.length - round - 1}</b> remaining</span>
+      </div>
+    </section>
   );
 };
 
