@@ -20,6 +20,7 @@ const CookiePreferences = () => {
   const [optedOut, setOptedOut] = useState(
     () => localStorage.getItem(COOKIE_PREFERENCE_KEY) === "true",
   );
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     if (optedOut) return;
@@ -42,31 +43,66 @@ const CookiePreferences = () => {
     );
   }, [optedOut]);
 
-  const optOut = () => {
+  const acceptCookies = () => {
+    localStorage.removeItem(COOKIE_PREFERENCE_KEY);
+    setOptedOut(false);
+    setIsModalOpen(false);
+  };
+
+  const rejectCookies = () => {
     localStorage.setItem(COOKIE_PREFERENCE_KEY, "true");
     setOptedOut(true);
     document.getElementById("google-tag-manager")?.remove();
     document.getElementById("google-ad-manager")?.remove();
-  };
-
-  const allowCookies = () => {
-    localStorage.removeItem(COOKIE_PREFERENCE_KEY);
-    setOptedOut(false);
+    setIsModalOpen(false);
   };
 
   return (
-    <div className="cookiePreferences" role="group" aria-label="Cookie preferences">
-      <span>{optedOut ? "Non-essential cookies: off" : "Non-essential cookies: on"}</span>
-      {optedOut ? (
-        <button type="button" onClick={allowCookies}>
-          Allow cookies
-        </button>
-      ) : (
-        <button type="button" onClick={optOut}>
-          Opt out of cookies
-        </button>
+    <>
+      <button
+        type="button"
+        className="cookiePreferencesLink"
+        onClick={() => setIsModalOpen(true)}
+        aria-haspopup="dialog"
+      >
+        Cookies
+      </button>
+
+      {isModalOpen && (
+        <div
+          className="cookieModalBackdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsModalOpen(false);
+          }}
+        >
+          <div
+            className="cookieModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cookie-modal-title"
+          >
+            <h2 id="cookie-modal-title">Cookie preferences</h2>
+            <p>
+              Choose whether to allow non-essential cookies used for analytics
+              and advertising.
+            </p>
+            <a href="/privacy" onClick={() => setIsModalOpen(false)}>
+              Read our Privacy Policy
+            </a>
+            <div className="cookieModalActions">
+              <button type="button" onClick={rejectCookies}>
+                Reject
+              </button>
+              <button type="button" onClick={acceptCookies}>
+                Accept
+              </button>
+            </div>
+            <small>Current preference: {optedOut ? "Rejected" : "Accepted"}</small>
+          </div>
+        </div>
       )}
-    </div>
+    </>
   );
 };
 

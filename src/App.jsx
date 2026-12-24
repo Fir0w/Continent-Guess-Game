@@ -39,7 +39,6 @@ function App() {
     <div className="App">
       <main className="main">{Page ? <Page /> : <GameContainer />}</main>
       <Footer />
-      <CookiePreferences />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import "./Footer.css";
+import CookiePreferences from "./CookiePreferences";
 
 const navigate = (event) => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -18,6 +19,7 @@ const Footer = () => (
       <a href="/contact" onClick={navigate}>Contact</a>
       <a href="/privacy" onClick={navigate}>Privacy</a>
       <a href="/terms" onClick={navigate}>Terms</a>
+      <CookiePreferences />
     </nav>
   </footer>
 );
